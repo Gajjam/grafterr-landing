@@ -1,0 +1,214 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.navbar__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  gap: var(--spacing-xl);
+}
+
+/* Logo */
+.navbar__logo a {
+  display: flex;
+  align-items: center;
+}
+
+.navbar__logo-svg {
+  height: 32px;
+  width: auto;
+}
+
+/* Desktop Links */
+.navbar__links--desktop {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.navbar__link {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+  position: relative;
+  padding: var(--spacing-xs) 0;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-gradient);
+  transition: width var(--transition-base);
+  border-radius: 1px;
+}
+
+.navbar__link:hover {
+  color: var(--color-text-primary);
+}
+
+.navbar__link:hover::after {
+  width: 100%;
+}
+
+/* Desktop CTA */
+.navbar__cta-btn {
+  padding: 0.625rem 1.5rem;
+  font-size: var(--font-size-sm);
+  min-width: auto;
+}
+
+/* ======================== */
+/* Mobile Toggle (Hamburger) */
+/* ======================== */
+.navbar__mobile-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  position: relative;
+  z-index: 10;
+}
+
+.navbar__hamburger,
+.navbar__hamburger::before,
+.navbar__hamburger::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-text-primary);
+  border-radius: 1px;
+  transition: all var(--transition-base);
+}
+
+.navbar__hamburger {
+  position: relative;
+}
+
+.navbar__hamburger::before,
+.navbar__hamburger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.navbar__hamburger::before {
+  top: -6px;
+}
+
+.navbar__hamburger::after {
+  top: 6px;
+}
+
+/* Hamburger → X transform when active */
+.navbar__mobile-toggle--active .navbar__hamburger {
+  background-color: transparent;
+}
+
+.navbar__mobile-toggle--active .navbar__hamburger::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.navbar__mobile-toggle--active .navbar__hamburger::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* ======================== */
+/* Mobile Dropdown Menu     */
+/* ======================== */
+.navbar__mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.35s ease;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.navbar__mobile-menu--open {
+  max-height: 400px;
+  opacity: 1;
+  padding-top: var(--spacing-md);
+  padding-bottom: var(--spacing-xl);
+}
+
+.navbar__mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.navbar__mobile-link {
+  display: block;
+  padding: var(--spacing-md) 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  transition: color var(--transition-fast), padding-left var(--transition-fast);
+}
+
+.navbar__mobile-link:hover {
+  color: var(--color-primary-blue);
+  padding-left: var(--spacing-sm);
+}
+
+.navbar__mobile-cta {
+  margin-top: var(--spacing-lg);
+}
+
+.navbar__cta-btn--mobile {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
+}
+
+/* ======================== */
+/* Responsive               */
+/* ======================== */
+@media (max-width: 768px) {
+  .navbar__links--desktop {
+    display: none;
+  }
+
+  .navbar__cta--desktop {
+    display: none;
+  }
+
+  .navbar__mobile-toggle {
+    display: flex;
+  }
+
+  .navbar__mobile-menu {
+    display: block;
+  }
+}

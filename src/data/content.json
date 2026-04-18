@@ -1,0 +1,80 @@
+{
+  "navigation": {
+    "logo": {
+      "src": "/images/grafterr-logo.svg",
+      "alt": "Grafterr"
+    },
+    "links": [
+      { "label": "Products", "href": "/products" },
+      { "label": "Solutions", "href": "/solutions" }
+    ],
+    "cta": {
+      "label": "Contact Us",
+      "href": "/contact"
+    }
+  },
+  "hero": {
+    "headlinePrefix": "Looking for a new",
+    "headlineGradient": "technology provider?",
+    "subheadline": "Explore our success stories to see how businesses like yours have transformed with Grafterr's technology.",
+    "cta": {
+      "label": "Learn more",
+      "href": "/products"
+    },
+    "decorativeShapes": [
+      {
+        "type": "circle",
+        "color": "#2DD4BF",
+        "position": "top-left",
+        "size": 120
+      },
+      {
+        "type": "rectangle",
+        "color": "#FB7185",
+        "position": "bottom-right",
+        "size": 80,
+        "rotation": -12
+      }
+    ]
+  },
+  "featuresSection": {
+    "title": "More ways ",
+    "titleBrand": "Grafterr",
+    "titleMiddle": " can help you",
+    "titleAccent": "grow your business",
+    "subtitle": "An award-winning, end-to-end restaurant technology & payments platform, designed to streamline food service and automate complex venue operations.",
+    "products": [
+      {
+        "id": "pos",
+        "title": "Point of sale",
+        "description": "Powerful, intuitive POS system built for hospitality. Process orders, manage tables, and handle payments with lightning speed.",
+        "image": "/images/pos-system.png",
+        "imageAlt": "Grafterr Point of Sale system on a modern display"
+      },
+      {
+        "id": "self-service",
+        "title": "Self-service",
+        "description": "Let customers order and pay at their own pace with sleek self-service kiosks that increase order value and reduce wait times.",
+        "image": "/images/self-service.png",
+        "imageAlt": "Grafterr Self-service ordering kiosk"
+      },
+      {
+        "id": "kitchen-management",
+        "title": "Kitchen management",
+        "description": "Streamline kitchen operations with real-time order tracking, smart routing, and automated preparation workflows.",
+        "image": "/images/kitchen-management.png",
+        "imageAlt": "Grafterr Kitchen management display system"
+      }
+    ],
+    "carousel": {
+      "itemsPerView": {
+        "mobile": 1,
+        "tablet": 2,
+        "desktop": 3
+      },
+      "showArrows": true,
+      "autoPlay": false,
+      "transitionDuration": 300
+    }
+  }
+}
